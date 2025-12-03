@@ -14,7 +14,7 @@ export default function AddObservationScreen({ route, navigation }) {
             return;
         }
 
-        const time = new Date().toISOString(); // Lưu thời gian hiện tại
+        const time = new Date().toISOString(); // Save current time
         try {
             await addObservation(hikeId, form.observation, time, form.comment);
             Alert.alert('Success', 'Observation added successfully!', [

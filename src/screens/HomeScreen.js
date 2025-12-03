@@ -34,11 +34,11 @@ export default function HomeScreen({ navigation }) {
         }, [])
     );
 
-    // Reload data mỗi khi search, sort hoặc difficulty thay đổi
+    // Reload data every time search, sort or difficulty changes
     useEffect(() => {
         const delayDebounce = setTimeout(() => {
             loadData();
-        }, 300); // debounce 300ms (lấy dữ liệu sau 300ms (delay), không phải thay đổi dữ liệu rồi 300ms mới load.)
+        }, 300); // debounce 300ms
 
         return () => clearTimeout(delayDebounce);
     }, [search, sortOption, difficultyFilter]);

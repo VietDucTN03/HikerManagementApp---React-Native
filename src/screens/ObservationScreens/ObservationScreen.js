@@ -29,14 +29,14 @@ export default function ObservationScreen({ route, navigation }) {
         }
     };
 
-    // Load data khi focus screen (trở về từ Add/Edit)
+    // Load data when focus screen (returns from Add/Edit)
     useFocusEffect(
         useCallback(() => {
             loadObservations();
         }, [hikeId])
     );
 
-    // Debounce search & sortOption giống HomeScreen
+    // Debounce search & sortOption is similar to HomeScreen
     useEffect(() => {
         const timer = setTimeout(() => {
             loadObservations(search, sortOption);
